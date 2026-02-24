@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Gestión de atracciones del Parque de Diversiones de Costa Rica. Administra y controla todas las atracciones del parque.">
+    <title>Parque Diversiones CR — Atracciones</title>
+    <link rel="stylesheet" href="../styles/atracciones.css">
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <!-- Animate.css para animaciones de SweetAlert -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <!-- Font Awesome para iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="navContainer">
+            <a href="#" class="navLogo">
+                <i class="fa-solid fa-roller-coaster"></i>
+                <span>Parque Diversiones</span>
+            </a>
+            <button class="navToggle" id="navToggle">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+            <ul class="navMenu" id="navMenu">
+                <li><a href="#" class="navLink">Inicio</a></li>
+                <li><a href="#" class="navLink active">Atracciones</a></li>
+                <li><a href="#" class="navLink">Gastronomía</a></li>
+                <li><a href="#" class="navLink">Pueblo Antiguo</a></li>
+                <li><a href="#" class="navBtn">Tiquetera <i class="fa-solid fa-arrow-right-to-bracket"></i></a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Banner -->
+    <header>
+        <div class="heroOverlay"></div>
+        <div class="heroContent">
+            <img src="https://images.unsplash.com/photo-1513889961551-628c1e5e2ee9?w=120&h=120&fit=crop&auto=format" alt="Logo Parque" class="heroLogo">
+            <h1>Parque de Diversiones</h1>
+            <p class="heroSubtitle">Costa Rica 🇨🇷 — Gestión de Atracciones</p>
+        </div>
+    </header>
+
+    <!-- Galería de referencia del parque real -->
+    <section class="galeriaParque">
+        <h2><i class="fa-solid fa-images"></i> Nuestro Parque</h2>
+        <div class="galeriaGrid">
+            <div class="galeriaItem">
+                <img src="https://images.unsplash.com/photo-1536768139911-e290a59011e4?w=400&h=260&fit=crop&auto=format" alt="Montaña Rusa - Parque de Diversiones" loading="lazy">
+                <span class="galeriaLabel"><i class="fa-solid fa-mountain"></i> Montañas Rusas</span>
+            </div>
+            <div class="galeriaItem">
+                <img src="https://images.unsplash.com/photo-1570498839593-e565b39455fc?w=400&h=260&fit=crop&auto=format" alt="Rueda de Chicago - Parque de Diversiones" loading="lazy">
+                <span class="galeriaLabel"><i class="fa-solid fa-dharmachakra"></i> Rueda de Chicago</span>
+            </div>
+            <div class="galeriaItem">
+                <img src="https://images.unsplash.com/photo-1563911302283-d2bc129e7570?w=400&h=260&fit=crop&auto=format" alt="Atracciones Acuáticas" loading="lazy">
+                <span class="galeriaLabel"><i class="fa-solid fa-water"></i> Atracciones Acuáticas</span>
+            </div>
+            <div class="galeriaItem">
+                <img src="https://images.unsplash.com/photo-1501436513145-30f24e19fcc8?w=400&h=260&fit=crop&auto=format" alt="Torre de Caída Libre" loading="lazy">
+                <span class="galeriaLabel"><i class="fa-solid fa-arrow-down-long"></i> Caída Libre</span>
+            </div>
+        </div>
+    </section>
+
+    <main>
+        <!-- Atracciones registradas -->
+        <section class="seccionAtracciones">
+            <h2><i class="fa-solid fa-ticket"></i> Atracciones Registradas</h2>
+            <div id="renderAtracciones"></div>
+        </section>
+
+        <!-- Formulario para añadir -->
+        <section class="seccionFormulario">
+            <h2><i class="fa-solid fa-plus-circle"></i> Añadir Nueva Atracción</h2>
+            <div>
+                <div class="campoGrupo">
+                    <label for="nombreAtraccion"><i class="fa-solid fa-tag"></i> Nombre de la atracción</label>
+                    <input type="text" id="nombreAtraccion" placeholder="Ej: Bocaracá, Torbellino, Splash Caribe...">
+                </div>
+
+                <div class="campoGrupo">
+                    <label for="categoriaAtraccion"><i class="fa-solid fa-layer-group"></i> Categoría</label>
+                    <select id="categoriaAtraccion">
+                        <option value="infantil">🧒 Infantil</option>
+                        <option value="familiar">👨‍👩‍👧‍👦 Familiar</option>
+                        <option value="extrema">⚡ Extrema</option>
+                        <option value="acuatica">💧 Acuática</option>
+                        <option value="otro">🎯 Otro</option>
+                    </select>
+                </div>
+
+                <div class="campoGrupo">
+                    <label for="estadoAtraccion"><i class="fa-solid fa-circle-info"></i> Estado</label>
+                    <select id="estadoAtraccion">
+                        <option value="activa">✅ Activa</option>
+                        <option value="enMantenimiento">🔧 En mantenimiento</option>
+                        <option value="fueraDeServicio">❌ Fuera de servicio</option>
+                    </select>
+                </div>
+
+                <div class="campoGrupo">
+                    <label for="alturaMinima"><i class="fa-solid fa-ruler-vertical"></i> Altura mínima (m)</label>
+                    <input type="number" id="alturaMinima" placeholder="Ej: 1.20" step="0.01" min="0">
+                </div>
+
+                <div class="campoGrupo">
+                    <label for="promedioEspera"><i class="fa-solid fa-clock"></i> Espera promedio (min)</label>
+                    <input type="number" id="promedioEspera" placeholder="Ej: 15" min="0">
+                </div>
+
+                <button id="btnAgregarAtraccion"><i class="fa-solid fa-plus"></i> Agregar Atracción</button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="mainFooter">
+        <div class="footerContainer">
+            <div class="footerBrand">
+                <a href="#" class="footerLogo">
+                    <i class="fa-solid fa-roller-coaster"></i>
+                    <span>Parque Diversiones</span>
+                </a>
+                <p>Brindando alegría y diversión a las familias costarricenses desde 1981, apoyando siempre al Hospital Nacional de Niños.</p>
+                <div class="socialLinks">
+                    <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#"><i class="fa-brands fa-tiktok"></i></a>
+                    <a href="#"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+            </div>
+            
+            <div class="footerLinks">
+                <h3>Explorar</h3>
+                <ul>
+                    <li><a href="#">Atracciones</a></li>
+                    <li><a href="#">Gastronomía</a></li>
+                    <li><a href="#">Eventos</a></li>
+                    <li><a href="#">Promociones</a></li>
+                </ul>
+            </div>
+
+            <div class="footerInfo">
+                <h3>Contacto</h3>
+                <ul>
+                    <li><i class="fa-solid fa-location-dot"></i> La Uruca, San José, CR</li>
+                    <li><i class="fa-solid fa-phone"></i> +506 2242-9200</li>
+                    <li><i class="fa-solid fa-envelope"></i> info@parquediversiones.com</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footerBottom">
+            <p>&copy; 2024 Parque Diversiones Costa Rica. Todos los derechos reservados.</p>
+            <p class="footerSub">Sistema de Gestión Interna · <a href="https://parquediversiones.com" target="_blank" rel="noopener">Sitio Oficial</a></p>
+        </div>
+    </footer>
+
+    <script type="module" src="../js/atracciones.js"></script>
+</body>
+</html>
